@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Quiz</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+/* Header */
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* Quiz Box */
+
+.container{
+max-width:700px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.question{
+margin-bottom:20px;
+}
+
+button{
+background:#2c3e50;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a252f;
+}
+
+#result{
+font-size:20px;
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Simple Online Quiz</h1>
+<p>Test Your Knowledge</p>
+</header>
+
+<div class="container">
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. What does HTML stand for?</p>
+<input type="radio" name="q1" value="0"> Hyper Trainer Marking Language<br>
+<input type="radio" name="q1" value="1"> Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="0"> Hyper Text Marketing Language
+</div>
+
+<div class="question">
+<p>2. Which language is used for styling web pages?</p>
+<input type="radio" name="q2" value="0"> HTML<br>
+<input type="radio" name="q2" value="1"> CSS<br>
+<input type="radio" name="q2" value="0"> Python
+</div>
+
+<div class="question">
+<p>3. Which language is used for web page logic?</p>
+<input type="radio" name="q3" value="1"> JavaScript<br>
+<input type="radio" name="q3" value="0"> CSS<br>
+<input type="radio" name="q3" value="0"> SQL
+</div>
+
+<div class="question">
+<p>4. Which tag is used for the largest heading?</p>
+<input type="radio" name="q4" value="1"> h1<br>
+<input type="radio" name="q4" value="0"> h6<br>
+<input type="radio" name="q4" value="0"> head
+</div>
+
+<div class="question">
+<p>5. Which company developed JavaScript?</p>
+<input type="radio" name="q5" value="0"> Microsoft<br>
+<input type="radio" name="q5" value="1"> Netscape<br>
+<input type="radio" name="q5" value="0"> Google
+</div>
+
+<button type="button" onclick="checkScore()">Submit Quiz</button>
+
+</form>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+function checkScore(){
+
+let score = 0;
+
+let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+answers.forEach((answer)=>{
+score += parseInt(answer.value);
+});
+
+document.getElementById("result").innerHTML =
+"Your Score: " + score + " / 5";
+
+}
+
+</script>
+
+</body>
+</html>

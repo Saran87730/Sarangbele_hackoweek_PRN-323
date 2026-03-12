@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To Do List App</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+/* Header */
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* Container */
+
+.container{
+max-width:500px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Input */
+
+input{
+width:70%;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* Button */
+
+button{
+padding:10px 15px;
+border:none;
+background:#2c3e50;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a252f;
+}
+
+/* List */
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+padding:10px;
+margin-top:10px;
+background:#eee;
+display:flex;
+justify-content:space-between;
+border-radius:5px;
+cursor:pointer;
+}
+
+.completed{
+text-decoration:line-through;
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>My To-Do List</h1>
+<p>Track Your Daily Tasks</p>
+
+</header>
+
+<div class="container">
+
+<input type="text" id="taskInput" placeholder="Enter a new task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let input = document.getElementById("taskInput");
+let taskText = input.value;
+
+if(taskText === "") return;
+
+let li = document.createElement("li");
+
+li.innerHTML = taskText + 
+" <button onclick='removeTask(this)'>Delete</button>";
+
+li.onclick = function(){
+li.classList.toggle("completed");
+}
+
+document.getElementById("taskList").appendChild(li);
+
+input.value = "";
+
+}
+
+function removeTask(btn){
+
+btn.parentElement.remove();
+
+}
+
+</script>
+
+</body>
+</html>
